@@ -1,0 +1,30 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Resources:
+  InboxCompanionFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Handler: main.lambda_handler
+      Runtime: python3.9
+      CodeUri: .
+      MemorySize: 128
+      Timeout: 30
+      Policies:
+        - AWSLambdaBasicExecutionRole
+      Environment:
+        Variables:
+          CLIENT_ID: "2b38c688-f6a4-4113-90ef-b6b987bced6e"
+          AUTHORITY: "https://login.microsoftonline.com/common"
+          SCOPES: "Mail.Read,User.Read"
+          TOGETHER_API_KEY: "98ea517daca23c54e67a69304f5d6a5389a2f9acb72693b0d5cd354494b08507"
+          SMTP_HOST: "smtp.gmail.com"
+          SMTP_PORT: "587"
+          SMTP_USER: "noreply.emailaction@gmail.com"
+          SMTP_PASS: "ugvrfjfowlxpldhk"
+          FROM_EMAIL: "noreply.emailaction@gmail.com"
+      Events:
+        ApiEvent:
+          Type: Api
+          Properties:
+            Path: /parse-emails
+            Method: post
